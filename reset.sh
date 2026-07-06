@@ -1,2 +1,4 @@
 #!/bin/sh
-at%2Bzreset%0Areboot
+at_cmd at+zreset
+rm .ash_history
+reboot
