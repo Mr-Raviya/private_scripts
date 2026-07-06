@@ -31,9 +31,10 @@ sed -i 's/^export tr069_app_enable_s=1$/export tr069_app_enable_s=0/' apply_conf
  
 
 cd
+sed -i '/^tz_version:.*_Unlock-By-Raviya$/! s/^tz_version:\(.*\)$/tz_version:\1_Unlock-By-Raviya/' version
 cd etc_ro
 cd web
-sed -i -e 's@<title></title>@<title>Unlocked by Raviya</title>@g' index.html
+sed -i 's@<title>.*</title>@<title>Unlock By Raviya</title>@' index.html
 
 cd
 at_cmd at+zreset
