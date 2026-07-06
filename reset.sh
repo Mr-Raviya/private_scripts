@@ -31,12 +31,15 @@ sed -i 's/^export tr069_app_enable_s=1$/export tr069_app_enable_s=0/' apply_conf
  
 
 cd
+cp version version.bak
 sed -i '/^tz_version:.*_Unlock-By-Raviya$/! s/^tz_version:\(.*\)$/tz_version:\1_Unlock-By-Raviya/' version
 cd etc_ro
 cd web
+cp index.html index.html.bak
 sed -i 's@<title>.*</title>@<title>Unlock By Raviya</title>@' index.html
 
 cd
+sync
 at_cmd at+zreset
 rm .ash_history
 reboot
